@@ -51,6 +51,21 @@ Exploration alone raises the coverage of a Poincaré section at 15 J from 5.1% u
 
 ![Double pendulum: section visitation and coverage under exploration](figures/poincare_diagnostic.png)
 
+**Reuse across targets** (a further study, not among the four figures above).  The snippets stored
+for one double-pendulum target are kept and only the progress function is changed to that of another
+target.  With exploration every one of the 500 trials reaches the new target; a library that pools
+both sets of snippets also reaches the two mixed equilibria, at which no demonstration aims.  Details
+and limits are in [`meeting_double_cross_target/`](meeting_double_cross_target/README.md).
+
+| Successes out of 500 | D | D+E | D+T | D+E+T |
+| --- | --- | --- | --- | --- |
+| Down-down target, up-up snippets | 26 | 500 | 147 | 500 |
+| Up-up target, down-down snippets | 329 | 500 | 394 | 500 |
+| Target q = (0, pi), both sets of snippets | 381 | 500 | 457 | 500 |
+| Target q = (pi, 0), both sets of snippets | 386 | 500 | 447 | 500 |
+
+![Double pendulum: snippets of one target reused for the other](meeting_double_cross_target/figures/cross_target_swap.png)
+
 ## Contents
 
 | Path | What it holds |
@@ -58,6 +73,7 @@ Exploration alone raises the coverage of a Poincaré section at 15 J from 5.1% u
 | `meeting_single_nmpc_effort_v3/` | Single pendulum: five NMPC demonstrations, the 64,563 original assignments, the transported assignments for K = 2, 4, 8, and 500 trials per library |
 | `meeting_double_nmpc_rk4/` | Double pendulum: three NMPC demonstrations, the libraries for 0, 2, 4 and 8 transport shifts, and 6,000 trials (two targets, six policies, 500 initial states) |
 | `meeting_dynamics_kappa_half_decade/` | Exploration alone on the double pendulum: section coverage for eight gains |
+| `meeting_double_cross_target/` | Double pendulum, reuse across targets: libraries rebuilt from the stored snippets under another target's progress function, summaries and figures of 10,000 trials (per-trial files not stored) |
 | `figures/` | The four result figures as they appear in the paper |
 | `paper_figures.py`, `figure_style.py`, `sync_figures.sh` | Redraw the figures from the stored runs |
 | `verify_nmpc_text.py` | Recomputes every number quoted in the numerical section and its supplement |
@@ -101,4 +117,4 @@ Recompute a study from scratch:
   supports.
 * **Fonts.**  The figures use Times New Roman when it is installed and a metric-compatible clone
   otherwise.
-* **Size.**  About 440 MB, of which 330 MB are the per-trial files of the double pendulum.
+* **Size.**  About 460 MB, of which 330 MB are the per-trial files of the double pendulum.
